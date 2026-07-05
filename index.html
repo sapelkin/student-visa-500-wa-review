@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Student Visa 500 WA — AI Session Log &amp; Reviews</title>
+<meta name="description" content="Chat log of a Manus AI session that built the Student Visa (Subclass 500) WA guide, followed by two independent fact-check reviews by Claude and Codex.">
+<style>
+  :root{
+    --bg:#f4f5fa; --surface:#ffffff; --surface2:#eef0f6; --border:#e2e5ee;
+    --text:#1b2230; --muted:#5b6478; --faint:#8a93a8;
+    --accent:#4f46e5; --accent-soft:#eceeff;
+    --green:#15803d; --green-bg:#e6f5ec;
+    --red:#b91c1c;   --red-bg:#fcebeb;
+    --warn:#b45309;  --warn-bg:#fbf1dd;
+    --unk:#5b6472;   --unk-bg:#edeff4;
+    --blue:#1d4ed8;  --blue-bg:#e8effd;
+    --user-grad:linear-gradient(135deg,#4f46e5,#7c3aed);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1119; --surface:#161a26; --surface2:#1c2130; --border:#2a3044;
+      --text:#e6e9f2; --muted:#a2aabf; --faint:#727c94;
+      --accent:#8f97ff; --accent-soft:#23274a;
+      --green:#4ade80; --green-bg:#16311f;
+      --red:#f87171;   --red-bg:#3a1d1d;
+      --warn:#fbbf24;  --warn-bg:#382c12;
+      --unk:#9ca3af;   --unk-bg:#252a38;
+      --blue:#7ab2fa;  --blue-bg:#1a2a44;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent)}
+  code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+       font-size:.88em;background:var(--surface2);border:1px solid var(--border);
+       border-radius:6px;padding:1px 6px}
+  svg.ic{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;
+         stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- hero ---------- */
+  .hero{background:
+        radial-gradient(1100px 480px at 15% -10%, #38377a 0%, transparent 60%),
+        radial-gradient(900px 420px at 95% -5%, #5b2d7a 0%, transparent 55%),
+        #12142a;
+        color:#eef0ff;padding:56px 0 42px}
+  .hero-kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a5b4fc;margin-bottom:14px}
+  .hero h1{font-size:clamp(24px,4.5vw,34px);font-weight:800;line-height:1.2;margin:0 0 12px;color:#fff}
+  .hero h1 .amp{color:#a5b4fc;font-weight:400}
+  .hero-sub{max-width:660px;font-size:15px;color:#bcc3e6;margin:0 0 22px}
+  .hero-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .hero-pills .lbl{font-size:12px;color:#8b93c4;margin-right:2px}
+  .hero-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border:1px solid rgba(255,255,255,.22);
+             border-radius:99px;color:#dfe3ff;text-decoration:none;font-size:12.5px;background:rgba(255,255,255,.06)}
+  .hero-pill:hover{background:rgba(255,255,255,.14)}
+  .hero-pill svg.ic{width:12px;height:12px}
+
+  /* ---------- sticky nav ---------- */
+  .topnav{position:sticky;top:0;z-index:50;background:var(--bg);
+          background:color-mix(in srgb, var(--bg) 84%, transparent);
+          backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+          border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;gap:6px;padding:9px 20px;max-width:880px;margin:0 auto;overflow-x:auto}
+  .topnav a{padding:6px 14px;border-radius:99px;font-size:13.5px;font-weight:600;
+            color:var(--muted);text-decoration:none;white-space:nowrap}
+  .topnav a:hover{color:var(--text)}
+  .topnav a.active{background:var(--accent-soft);color:var(--accent)}
+
+  section{scroll-margin-top:64px}
+  .sec-label{display:flex;align-items:center;gap:14px;color:var(--faint);font-size:11.5px;
+             font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:40px 0 8px}
+  .sec-label::before,.sec-label::after{content:"";flex:1;height:1px;background:var(--border)}
+
+  /* ---------- chat ---------- */
+  .chat{padding-bottom:28px}
+  .msg{display:flex;gap:11px;margin:26px 0;align-items:flex-start}
+  .msg.user{justify-content:flex-end}
+  .avatar{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;
+          justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-top:21px}
+  .ai-av{background:linear-gradient(135deg,#26263a,#41415e);border:1px solid var(--border)}
+  .user-av{background:var(--user-grad)}
+  .msg-body{max-width:calc(100% - 46px);min-width:0}
+  .msg.user .msg-body{max-width:76%}
+  .msg-name{font-size:12px;font-weight:700;color:var(--faint);margin:0 6px 4px}
+  .msg.user .msg-name{text-align:right}
+  .bubble{border-radius:16px 16px 16px 5px;background:var(--surface);border:1px solid var(--border);
+          padding:13px 16px;font-size:14.5px}
+  .msg.user .bubble{border-radius:16px 16px 5px 16px;background:var(--user-grad);border:none;color:#fff}
+  .bubble p{margin:0 0 10px}
+  .bubble p:last-child,.bubble>*:last-child{margin-bottom:0}
+  p.ms::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+               background:var(--accent);margin-right:9px;vertical-align:2.5px}
+
+  .plan-card{border-left:3px solid var(--accent);background:var(--accent-soft);
+             border-radius:8px;padding:9px 13px;margin:0 0 12px}
+  .plan-card .plan-label{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+                         color:var(--accent);margin-bottom:3px}
+  .plan-card p{margin:0;font-size:13.5px;color:var(--muted);font-style:italic}
+
+  details.activity{border:1px solid var(--border);border-radius:12px;background:var(--surface2);
+                   margin:12px 0;overflow:hidden}
+  details.activity summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+                           padding:10px 13px;font-size:13px;font-weight:650;color:var(--muted);user-select:none}
+  details.activity summary::-webkit-details-marker{display:none}
+  summary .chev{transition:transform .15s ease;color:var(--faint)}
+  details[open] summary .chev{transform:rotate(90deg)}
+  summary .count{margin-left:auto;font-size:11px;font-weight:600;color:var(--faint);
+                 background:var(--surface);border:1px solid var(--border);border-radius:99px;
+                 padding:2px 9px;white-space:nowrap}
+  .steps{padding:2px 14px 12px;display:flex;flex-direction:column;gap:7px}
+  .step{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted)}
+  .step svg.ic{margin-top:3px;color:var(--faint)}
+  .step .dom{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;
+             background:var(--surface);border:1px solid var(--border);padding:1px 7px;
+             border-radius:99px;color:var(--faint);white-space:nowrap;margin-left:4px}
+  .stat{font-size:12.5px;font-style:italic;color:var(--faint);padding:5px 0 5px 11px;
+        border-left:2px solid var(--border);margin:3px 0 3px 3px}
+
+  .opts{display:grid;gap:10px;margin:12px 0}
+  .opt{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface2);font-size:13.5px}
+  .opt-h{font-weight:700;margin-bottom:4px;font-size:14px}
+  .tag{font-size:10.5px;background:var(--green-bg);color:var(--green);padding:2px 9px;
+       border-radius:99px;font-weight:700;margin-left:7px;vertical-align:1px;white-space:nowrap}
+  .opt ol{margin:6px 0 0;padding-left:20px}
+  .opt li{margin:3px 0}
+
+  .kv-card{border:1px solid var(--border);border-radius:12px;background:var(--surface2);
+           padding:4px 14px;margin:12px 0;font-size:13.5px}
+  .kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--border)}
+  .kv:last-child{border-bottom:none}
+  .kv span{color:var(--muted)}
+  .kv b{text-align:right}
+
+  .token{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+         background:rgba(255,255,255,.18);padding:2px 9px;border-radius:6px;
+         display:inline-flex;align-items:center;gap:6px}
+  .token svg.ic{width:11px;height:11px}
+  .token-note{font-size:11px;opacity:.8;font-style:italic;margin-left:7px}
+
+  .attach{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border);
+          border-radius:10px;padding:8px 13px;background:var(--surface2);margin-top:10px}
+  .attach svg.ic{color:var(--faint)}
+  .attach .fname{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+  .attach .fsize{font-size:11px;color:var(--faint)}
+
+  .link-cards{display:grid;gap:10px;margin:12px 0}
+  @media(min-width:620px){.link-cards{grid-template-columns:1fr 1fr}}
+  a.link-card{display:flex;justify-content:space-between;align-items:center;gap:10px;
+              border:1px solid var(--border);background:var(--surface2);padding:12px 15px;
+              border-radius:12px;text-decoration:none;color:var(--text)}
+  a.link-card:hover{border-color:var(--accent)}
+  .lc-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:700}
+  .lc-url{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+          color:var(--accent);word-break:break-all}
+  a.link-card svg.ic{color:var(--faint)}
+
+  ul.checks{list-style:none;margin:8px 0;padding:0}
+  ul.checks li{padding:3px 0 3px 24px;position:relative;font-size:13.5px}
+  ul.checks li::before{content:"✓";color:var(--green);position:absolute;left:4px;font-weight:800}
+
+  /* ---------- reviews ---------- */
+  .review{padding:46px 0 54px;border-top:1px solid var(--border)}
+  .review-head{display:flex;gap:15px;align-items:center;margin-bottom:10px}
+  .review-avatar{width:46px;height:46px;border-radius:13px;flex:none;display:flex;align-items:center;
+                 justify-content:center;font-weight:800;font-size:19px;color:#fff}
+  .claude-av2{background:linear-gradient(135deg,#d97757,#b0502c)}
+  .codex-av2{background:linear-gradient(135deg,#10a37f,#0b6e56);
+             font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px}
+  .review h2{font-size:26px;margin:0;line-height:1.2}
+  .review-sub{color:var(--muted);margin:3px 0 0;font-size:14px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .meta-chip{font-size:12px;border:1px solid var(--border);border-radius:99px;padding:3px 11px;
+             color:var(--muted);background:var(--surface)}
+  .meta-chip b{color:var(--text)}
+  .scores{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+  .score{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:99px;
+         display:inline-flex;gap:7px;align-items:center}
+  .score svg.ic{width:12px;height:12px;stroke-width:2.5}
+  .score.ok{color:var(--green);background:var(--green-bg)}
+  .score.err{color:var(--red);background:var(--red-bg)}
+  .score.warn{color:var(--warn);background:var(--warn-bg)}
+  .score.unk{color:var(--unk);background:var(--unk-bg)}
+  .legend-note{font-size:12.5px;color:var(--faint);margin:8px 0 0}
+
+  .review h3{font-size:17px;margin:32px 0 12px}
+  .table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+  th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);
+     padding:10px 12px;border-bottom:1px solid var(--border);font-weight:700}
+  td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.claim{width:36%;font-weight:550}
+  td.note{color:var(--muted)}
+  sup a{text-decoration:none;font-weight:700}
+
+  .vd{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+      padding:3px 10px;border-radius:99px;white-space:nowrap}
+  .vd svg.ic{width:11px;height:11px;stroke-width:2.5}
+  .vd.ok{color:var(--green);background:var(--green-bg)}
+  .vd.err{color:var(--red);background:var(--red-bg)}
+  .vd.warn{color:var(--warn);background:var(--warn-bg)}
+  .vd.unk{color:var(--unk);background:var(--unk-bg)}
+
+  .callout{border:1px solid var(--border);border-left-width:3px;border-radius:12px;
+           padding:14px 17px;margin:16px 0;font-size:14px;background:var(--surface)}
+  .callout .co-label{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+  .callout.note{border-left-color:var(--accent)}    .callout.note .co-label{color:var(--accent)}
+  .callout.good{border-left-color:var(--green)}     .callout.good .co-label{color:var(--green)}
+  .callout.warn{border-left-color:var(--warn)}      .callout.warn .co-label{color:var(--warn)}
+  .callout.fix{border-left-color:var(--blue)}       .callout.fix .co-label{color:var(--blue)}
+  .callout p{margin:0 0 8px}.callout p:last-child{margin:0}
+  .callout ul,.callout ol{margin:4px 0 0;padding-left:20px}
+  .callout li{margin:4px 0}
+
+  ol.sources{margin:8px 0;padding-left:22px}
+  ol.sources li{margin:9px 0;font-size:13.5px}
+  .src-url{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+           font-size:11px;color:var(--faint);word-break:break-all;margin-top:1px}
+
+  .finding{border:1px solid var(--border);border-radius:14px;background:var(--surface);
+           padding:15px 18px;margin:12px 0}
+  .f-head{display:flex;gap:11px;align-items:flex-start;margin-bottom:4px}
+  .f-num{flex:none;width:25px;height:25px;border-radius:8px;background:var(--accent-soft);
+         color:var(--accent);font-weight:800;font-size:13px;display:flex;align-items:center;
+         justify-content:center;margin-top:-1px}
+  .finding h4{margin:0;font-size:15px;line-height:1.4}
+  dl.f-body{margin:8px 0 0}
+  .f-row{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:8px 0;border-top:1px dashed var(--border)}
+  @media(max-width:540px){.f-row{grid-template-columns:1fr;gap:3px}}
+  .f-row dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);
+            font-weight:800;padding-top:3px}
+  .f-row dd{margin:0;font-size:13.5px}
+  .f-row.says dd{color:var(--muted);font-style:italic}
+  .f-row dd a{word-break:break-word}
+
+  footer{padding:44px 20px 52px;text-align:center;color:var(--faint);font-size:12.5px;
+         border-top:1px solid var(--border)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a13.5 13.5 0 0 1 0 18a13.5 13.5 0 0 1 0-18"/></symbol>
+    <symbol id="i-term" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-kicker">Session archive · 5 July 2026</div>
+    <h1>Student Visa 500 (WA) — AI Session Log <span class="amp">&amp;</span> Fact-Check Reviews</h1>
+    <p class="hero-sub">The full chat log of a Manus AI session that researched, built and deployed the
+    “Student Visa (Subclass 500) — Western Australia Guide”, followed by two independent fact-check
+    reviews of the published page.</p>
+    <div class="hero-pills">
+      <span class="lbl">Reviewed page:</span>
+      <a class="hero-pill" href="https://sapelkin.github.io/student-visa-500-wa/" target="_blank" rel="noopener">
+        <svg class="ic"><use href="#i-globe"/></svg>sapelkin.github.io/student-visa-500-wa</a>
+      <a class="hero-pill" href="https://github.com/sapelkin/student-visa-500-wa" target="_blank" rel="noopener">
+        <svg class="ic"><use href="#i-ext"/></svg>source repository</a>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <a href="#chat" class="active">Chat log</a>
+    <a href="#claude-review">Claude review</a>
+    <a href="#codex-review">Codex review</a>
+  </div>
+</nav>
+
+<!-- ============================ CHAT ============================ -->
+<section id="chat">
+  <div class="wrap">
+    <div class="sec-label">Manus AI session — chat log</div>
+    <div class="chat">
+
+      <!-- 1 · Ilya -->
+      <div class="msg user">
+        <div class="msg-body">
+          <div class="msg-name">Ilya</div>
+          <div class="bubble"><p>Let's find all available docs about the student visa (subclass 500) in
+          Western Australia. Let's also create a static website with a summary.</p></div>
+        </div>
+        <div class="avatar user-av">I</div>
+      </div>
+
+      <!-- 2 · Manus -->
+      <div class="msg ai">
+        <div class="avatar ai-av">M</div>
+        <div class="msg-body">
+          <div class="msg-name">Manus AI</div>
+          <div class="bubble">
+            <div class="plan-card">
+              <div class="plan-label">Plan</div>
+              <p>Let's find all available docs about student visa (500) in Western Australia.
+              And creating the static web site with the summary</p>
+            </div>
+            <p>Understood. I will research all available documentation about the Student Visa
+            (Subclass 500) in Western Australia — covering eligibility, application requirements,
+            conditions, costs, and relevant state-specific information — and create an interactive
+            static website that allows you to explore the data more intuitively, understand trends
+            better, and easily save or share.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 · Ilya -->
+      <div class="msg user">
+        <div class="msg-body">
+          <div class="msg-name">Ilya</div>
+          <div class="bubble"><p>And let's host it on something free like github pages</p></div>
+        </div>
+        <div class="avatar user-av">I</div>
+      </div>
+
+      <!-- 4 · Manus -->
+      <div class="msg ai">
+        <div class="avatar ai-av">M</div>
+        <div class="msg-body">
+          <div class="msg-name">Manus AI</div>
+          <div class="bubble">
+            <p>Noted — I will update the plan to include deployment on GitHub Pages as the free
+            hosting solution.</p>
+            <p>I documented the plan to research the Student Visa (Subclass 500) in Western Australia
+            and created a static website; now updating deployment details to include GitHub Pages for
+            free hosting.</p>
+            <p>Starting Phase 1: researching all available official documentation on the Student Visa
+            (Subclass 500) in Western Australia — covering DHA requirements, WA-specific information,
+            costs, processing times, and recent policy changes.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Research &amp; Data Collection — DHA, Study WA, policy changes, statistics
+                <span class="count">21 actions</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-search"/></svg><span>Find the official DHA page for Student Visa Subclass 500 — overview, eligibility, requirements</span></div>
+                <div class="stat">I found official DHA pages on Student Visa (Subclass 500) requirements, work rights, and policies, confirming eligibility details for my research in Western Australia. Next, I'll organize key data.</div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract full content from the official DHA Student Visa 500 page <span class="dom">immi.homeaffairs.gov.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract full content from the official DHA Student Visa 500 page <span class="dom">studyaustralia.gov.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-search"/></svg><span>Find Western Australia specific student visa information, Study Perth, WA universities international students</span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract content from StudyPerth and WA Department of Education international student pages <span class="dom">studyperth.com.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract content from StudyPerth and WA Department of Education international student pages <span class="dom">schoolsinternational.wa.gov.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract content from StudyPerth and WA Department of Education international student pages <span class="dom">education.gov.au</span></span></div>
+                <div class="stat">I confirmed that WA international students need a student visa (subclass 500) and gathered enrolment stats and visa requirements for my website.</div>
+                <div class="step"><svg class="ic"><use href="#i-search"/></svg><span>Find student visa 500 application fees 2024–2025, processing times, OSHC costs</span></div>
+                <div class="step"><svg class="ic"><use href="#i-search"/></svg><span>Find recent 2024–2025 policy changes to Australian student visa 500, genuine student requirement, work hour limits changes</span></div>
+                <div class="step"><svg class="ic"><use href="#i-search"/></svg><span>Find Western Australia international student statistics, top universities in WA, living costs in Perth for students</span></div>
+                <div class="stat">I found recent WA international student data: 975,229 enrollments in Australia, with WA's university enrollments up nearly 70%. Perth costs average AUD $500/week. Next, I'll gather visa fee, processing time, and policy update details.</div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract cost of living data from StudyPerth and Murdoch University pages <span class="dom">studyperth.com.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract cost of living data from StudyPerth and Murdoch University pages <span class="dom">murdoch.edu.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract cost of living data from StudyPerth and Murdoch University pages <span class="dom">uwa.edu.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract detailed info from the genuine student requirement and recent policy changes page <span class="dom">oneplanetmigrationlaw.com.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract detailed info from the genuine student requirement and recent policy changes page <span class="dom">applyboard.com</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-search"/></svg><span>Find WA-specific institutions for international students, TAFE WA, Curtin, UWA, Murdoch, ECU international student numbers and courses</span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract TAFE International WA course info and Curtin University student statistics <span class="dom">tafeinternational.wa.edu.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract TAFE International WA course info and Curtin University student statistics <span class="dom">curtin.edu.au</span></span></div>
+                <div class="stat">Found WA institutions like UWA, Curtin, Murdoch, and TAFE, with international student numbers and courses. WA's cost of living is roughly AUD $500/week; visa updates focus on genuine student criteria from March 2024. Next, will compile detailed policy impacts and institution info.</div>
+                <div class="step"><svg class="ic"><use href="#i-search"/></svg><span>Find student visa 500 application process step by step, required documents, financial requirements</span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract the full visa application process and financial requirements from Study Australia <span class="dom">studyaustralia.gov.au</span></span></div>
+                <div class="step"><svg class="ic"><use href="#i-globe"/></svg><span>Extract the full visa application process and financial requirements from Study Australia <span class="dom">studyaustralia.gov.au</span></span></div>
+                <div class="stat">I found detailed steps for applying online via ImmiAccount, proof of funds of at least AUD 29,710, OSHC health cover, and health and character checks required for the Student Visa 500.</div>
+              </div>
+            </details>
+
+            <p class="ms">Research phase complete. I now have comprehensive data on the Student Visa
+            (Subclass 500) including eligibility, requirements, costs, conditions, recent policy
+            changes, WA-specific information, and statistics. Moving on to content organisation and
+            website development.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Content organisation, copywriting, and data preparation for charts
+                <span class="count">1 action</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-file"/></svg><span>Prepare the structured data and content outline in a JSON file for the website build</span></div>
+                <div class="stat">I confirmed comprehensive data on the Student Visa (Subclass 500) is ready, including eligibility, costs, and recent policy updates. The next step is organizing this content into a JSON file for website development.</div>
+              </div>
+            </details>
+
+            <p class="ms">Building the interactive static website now — this is the most substantial
+            phase. The site will include all research findings with interactive Chart.js
+            visualisations, a modern WA-themed design, and full responsiveness.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Build the static interactive website (HTML/CSS/JS + Chart.js)
+                <span class="count">8 actions</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Create the project directory for the website</span></div>
+                <div class="stat">Building the website with interactive charts and WA-themed design; organizing collected visa data into a project directory for development. Next, will prepare content and structure.</div>
+                <div class="step"><svg class="ic"><use href="#i-file"/></svg><span>Write the full interactive static HTML website for Student Visa 500 WA</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Verify the HTML file was created and check its size</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Serve the HTML file locally to verify it renders correctly</span></div>
+                <div class="stat">The HTML file for the Student Visa 500 WA website was created successfully, approximately 63 KB, and I verified it renders locally by serving it on port 8080. Next, I will prepare for deployment.</div>
+                <div class="step"><svg class="ic"><use href="#i-screen"/></svg><span>Preview the student visa website to verify it renders correctly</span></div>
+                <div class="step"><svg class="ic"><use href="#i-screen"/></svg><span>Scroll down to verify charts and other sections render correctly</span></div>
+                <div class="step"><svg class="ic"><use href="#i-screen"/></svg><span>Scroll down further to see the charts and statistics sections</span></div>
+                <div class="step"><svg class="ic"><use href="#i-screen"/></svg><span>Scroll down to see the charts section</span></div>
+              </div>
+            </details>
+
+            <p class="ms">The website looks great — all sections and interactive charts are rendering
+            correctly. Now proceeding to Phase 4: deploying to GitHub Pages.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Deploy to GitHub Pages and share the live URL
+                <span class="count">4 actions</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Handling terminal issue</span></div>
+                <div class="stat">I've confirmed the website renders correctly with all sections and charts. Next, I'll enable GitHub integration to deploy the site via GitHub Pages.</div>
+                <div class="step"><svg class="ic"><use href="#i-gear"/></svg><span>Loading skill "manus-config"</span></div>
+                <div class="step"><svg class="ic"><use href="#i-gear"/></svg><span>Load the connector config to find the GitHub connector</span></div>
+                <div class="step"><svg class="ic"><use href="#i-gear"/></svg><span>Enable the GitHub connector in config.json</span></div>
+                <div class="stat">Enabled GitHub connector successfully. Next, I will configure the integration and set up deployment to GitHub Pages.</div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 · Ilya -->
+      <div class="msg user">
+        <div class="msg-body">
+          <div class="msg-name">Ilya</div>
+          <div class="bubble"><p>Connect github manually</p></div>
+        </div>
+        <div class="avatar user-av">I</div>
+      </div>
+
+      <!-- 6 · Manus -->
+      <div class="msg ai">
+        <div class="avatar ai-av">M</div>
+        <div class="msg-body">
+          <div class="msg-name">Manus AI</div>
+          <div class="bubble">
+            <p class="ms">Continue:</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Configure the GitHub connection manually
+                <span class="count">10 actions</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-gear"/></svg><span>Save the config to enable the GitHub connector</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check GitHub CLI authentication status now that the connector is enabled</span></div>
+                <div class="stat">Enabled GitHub connector and verified authentication. Next, I will proceed with configuring the repository and setting up deployment to GitHub Pages.</div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Initialise a git repo in the project directory and create a GitHub repository</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Rename branch to main and create the GitHub repository</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check what scopes the GitHub token has</span></div>
+                <div class="stat">I initialized the Git repo, renamed the branch to main, and attempted to create a public GitHub repository, but lacked permissions. I confirmed my GitHub token's scope. Next, I will fix permissions or authenticate properly to push the repository.</div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check token scopes via API headers</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check existing repositories for the user to understand available permissions</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Try creating repo with REST API directly to see the error details</span></div>
+                <div class="stat">To create the public repo, permissions are needed; the token lacks scope. I checked existing repositories and attempted API creation, but got a 403 error, confirming permissions are insufficient. Next, I will authenticate correctly.</div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check if there is an existing repo we can push to, or check what the Beta Squad repo is</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check if we can push to the existing repo or if there's a way to create a new repo via the GitHub web interface</span></div>
+              </div>
+            </details>
+
+            <p class="ms">The GitHub token has push access to existing repos but cannot create new
+            repositories (the token scope doesn't include repo creation). I'll navigate to GitHub in
+            the browser to create the repository manually, then push the code.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Deploy to GitHub Pages and share the live URL
+                <span class="count">1 action</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-screen"/></svg><span>Navigate to GitHub to create a new repository</span></div>
+                <div class="stat">The existing repo permissions are sufficient, but I can't create new repos with current token scope. I'll manually create the new repo on GitHub and push code next.</div>
+              </div>
+            </details>
+
+            <p class="ms">To deploy the website to GitHub Pages, I need to create a new repository on
+            your GitHub account (<code>sapelkin</code>). The GitHub token currently connected doesn't
+            have permission to create new repositories.</p>
+            <p>There are two options:</p>
+            <div class="opts">
+              <div class="opt">
+                <div class="opt-h">Option A <span class="tag">Recommended — quick</span></div>
+                Please log in to GitHub in the browser so I can create the repository on your behalf.
+                I've already opened the GitHub login page.
+              </div>
+              <div class="opt">
+                <div class="opt-h">Option B</div>
+                You can manually create a new public repository called
+                <code>student-visa-500-wa</code> on GitHub (at
+                <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>),
+                then let me know and I'll push the code to it immediately.
+              </div>
+            </div>
+            <p>Which would you prefer?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 · Ilya -->
+      <div class="msg user">
+        <div class="msg-body">
+          <div class="msg-name">Ilya</div>
+          <div class="bubble"><p>Option B</p></div>
+        </div>
+        <div class="avatar user-av">I</div>
+      </div>
+
+      <!-- 8 · Manus -->
+      <div class="msg ai">
+        <div class="avatar ai-av">M</div>
+        <div class="msg-body">
+          <div class="msg-name">Manus AI</div>
+          <div class="bubble">
+            <p>Perfect. Please go to
+            <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>
+            and create a new public repository named exactly <code>student-visa-500-wa</code>.
+            You don't need to initialise it with a README or any other files — just create it empty.
+            Let me know once it's created and I'll push the code immediately.</p>
+            <div class="kv-card">
+              <div class="kv"><span>Repository name</span><b><code>student-visa-500-wa</code></b></div>
+              <div class="kv"><span>Visibility</span><b>Public</b></div>
+              <div class="kv"><span>Initialise with README</span><b>No — leave all checkboxes unchecked</b></div>
+            </div>
+            <p>Once you click "Create repository", let me know and I'll push the code right away.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 · Ilya -->
+      <div class="msg user">
+        <div class="msg-body">
+          <div class="msg-name">Ilya</div>
+          <div class="bubble"><p>Done</p></div>
+        </div>
+        <div class="avatar user-av">I</div>
+      </div>
+
+      <!-- 10 · Manus -->
+      <div class="msg ai">
+        <div class="avatar ai-av">M</div>
+        <div class="msg-body">
+          <div class="msg-name">Manus AI</div>
+          <div class="bubble">
+            <p class="ms">Repository created — pushing the code now and enabling GitHub Pages.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Deploy to GitHub Pages and share the live URL
+                <span class="count">9 actions</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Add the remote origin and push to the new GitHub repository</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Try pushing using the GH_TOKEN environment variable directly</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check what token is being used and its permissions on the new repo</span></div>
+                <div class="stat">I created the repo and confirmed the token has push permissions, but encountered a 403 error. Next, I'll troubleshoot token usage and access rights.</div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Configure git credential helper to use the token and try pushing again</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Try using the gh CLI to push via git protocol</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check if there are two different tokens and which one has push access</span></div>
+                <div class="stat">The token with push permission is correctly set, but permission is denied — likely due to repo access rights. I will verify the correct account and repo access.</div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Test push using the token from hosts.yml directly in the URL</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check the GH_TOKEN environment variable which may be different from the stored token</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Test the token's push capability directly with the GitHub API using a git push simulation</span></div>
+                <div class="stat">Confirmed the token matches, but push permission is denied — likely due to repo access rights. Will verify user permissions and repo access to resolve.</div>
+              </div>
+            </details>
+
+            <p class="ms">Interesting — the repository already has a main branch with a commit. It
+            looks like you may have initialised it with a README. I'll use the GitHub API to push the
+            file directly since the git push is being blocked by the token scope. Let me upload the
+            HTML file via the API.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Deploy to GitHub Pages and share the live URL
+                <span class="count">3 actions</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-file"/></svg><span>Write a Python script to upload index.html to GitHub via the API</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Run the script to upload index.html to GitHub via the API</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check the exact token scopes by inspecting the response headers</span></div>
+                <div class="stat">The token has 'repo' scope but lacks push permissions due to access rights. Will verify repo permissions before retrying the upload.</div>
+              </div>
+            </details>
+
+            <p class="ms">The connected GitHub token has no OAuth scopes
+            (<code>x-oauth-scopes:</code> is empty), which means it can only read public data but
+            cannot push code or modify repository contents. This is a read-only token from the GitHub
+            connector.</p>
+            <p>I'll use an alternative approach: I'll upload the file directly through the GitHub web
+            interface using the browser, where you're already logged in.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Deploy to GitHub Pages and share the live URL
+                <span class="count">1 action</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-screen"/></svg><span>Navigate to the new GitHub repository to upload the file via the web UI</span></div>
+              </div>
+            </details>
+
+            <p class="ms">The browser is not logged into GitHub (showing "Sign in"). I need to use a
+            different approach. Since the token has read-only scope for the new repo but the browser
+            isn't logged in, I'll ask you to upload the file directly — it's a single step that takes
+            about 30 seconds.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Deploy to GitHub Pages and share the live URL
+                <span class="count">2 actions</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Check if there's a personal access token available or another auth method</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Try using the GitHub API to create a file using the existing token with a different approach</span></div>
+                <div class="stat">I found the repository and verified the existing read-only token can't push. To upload files, I'll do it manually through the browser, since I'm not logged in.</div>
+              </div>
+            </details>
+
+            <p class="ms">The GitHub token connected to this session is read-only — it can read
+            repository contents but cannot push or write files. Since the browser is also not logged
+            in to GitHub, the most reliable path forward is for you to upload the
+            <code>index.html</code> file directly.</p>
+            <p>Here are two easy options:</p>
+            <div class="opts">
+              <div class="opt">
+                <div class="opt-h">Option 1 — Upload via GitHub web UI <span class="tag">Easiest, ~1 min</span></div>
+                <ol>
+                  <li>Go to <a href="https://github.com/sapelkin/student-visa-500-wa" target="_blank" rel="noopener">github.com/sapelkin/student-visa-500-wa</a></li>
+                  <li>Click "Add file" → "Upload files"</li>
+                  <li>Download the <code>index.html</code> file I'll attach below, then drag it into the upload area</li>
+                  <li>Click "Commit changes"</li>
+                  <li>Then go to Settings → Pages → Source: Deploy from branch → Branch: <code>main</code> → <code>/ (root)</code> and click Save</li>
+                </ol>
+              </div>
+              <div class="opt">
+                <div class="opt-h">Option 2 — Provide a Personal Access Token</div>
+                If you create a GitHub Personal Access Token (PAT) with <code>repo</code> scope at
+                <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">github.com/settings/tokens/new</a>,
+                paste it here and I'll handle everything automatically.
+              </div>
+            </div>
+            <p>I'll attach the <code>index.html</code> file now so you can download it.</p>
+            <div class="attach">
+              <svg class="ic"><use href="#i-clip"/></svg>
+              <span class="fname">index.html</span>
+              <span class="fsize">~63 KB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 · Ilya -->
+      <div class="msg user">
+        <div class="msg-body">
+          <div class="msg-name">Ilya</div>
+          <div class="bubble"><p>Option 2:
+            <span class="token"><svg class="ic"><use href="#i-lock"/></svg>my_token</span>
+            <span class="token-note">token redacted</span></p></div>
+        </div>
+        <div class="avatar user-av">I</div>
+      </div>
+
+      <!-- 12 · Manus -->
+      <div class="msg ai">
+        <div class="avatar ai-av">M</div>
+        <div class="msg-body">
+          <div class="msg-name">Manus AI</div>
+          <div class="bubble">
+            <p class="ms">Got it — using your Personal Access Token to push the code and enable
+            GitHub Pages now.</p>
+
+            <details class="activity" open>
+              <summary><svg class="ic chev"><use href="#i-chev"/></svg>
+                Deploy to GitHub Pages and share the live URL
+                <span class="count">5 actions</span></summary>
+              <div class="steps">
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Push the code using the provided PAT and verify it works</span></div>
+                <div class="step"><svg class="ic"><use href="#i-term"/></svg><span>Enable GitHub Pages via the API using the PAT</span></div>
+                <div class="step"><svg class="ic"><use href="#i-clock"/></svg><span>Wait for GitHub Pages to build and check the deployment status</span></div>
+                <div class="stat">Successfully pushed the files using the Personal Access Token and triggered GitHub Pages deployment. The site is now building at https://sapelkin.github.io/student-visa-500-wa/.</div>
+                <div class="step"><svg class="ic"><use href="#i-clock"/></svg><span>Wait another 30 seconds and check if the build is complete</span></div>
+                <div class="step"><svg class="ic"><use href="#i-screen"/></svg><span>Verify the live GitHub Pages site is working correctly</span></div>
+              </div>
+            </details>
+
+            <p class="ms">The Student Visa (Subclass 500) — Western Australia Guide is now live on
+            GitHub Pages. Here are all the key links:</p>
+            <div class="link-cards">
+              <a class="link-card" href="https://sapelkin.github.io/student-visa-500-wa/" target="_blank" rel="noopener">
+                <span><span class="lc-label">Live website</span><br>
+                <span class="lc-url">sapelkin.github.io/student-visa-500-wa</span></span>
+                <svg class="ic"><use href="#i-ext"/></svg>
+              </a>
+              <a class="link-card" href="https://github.com/sapelkin/student-visa-500-wa" target="_blank" rel="noopener">
+                <span><span class="lc-label">GitHub repository</span><br>
+                <span class="lc-url">github.com/sapelkin/student-visa-500-wa</span></span>
+                <svg class="ic"><use href="#i-ext"/></svg>
+              </a>
+            </div>
+            <p><b>What the website covers</b><br>
+            The site is a comprehensive, single-page interactive guide built from official sources
+            (DHA, StudyPerth, Study Australia, TAFE International WA) and organised into 8 sections.</p>
+            <p><b>Interactive features</b></p>
+            <ul class="checks">
+              <li>6 Chart.js visualisations (doughnut, bar, line charts) — all interactive with hover tooltips</li>
+              <li>Smooth-scroll navigation bar with active section highlighting</li>
+              <li>Expandable accordion eligibility cards</li>
+              <li>Save / Print button for offline use</li>
+              <li>Fully responsive (mobile, tablet, desktop)</li>
+            </ul>
+            <p>The interactive design allows you to explore the data more intuitively, understand
+            trends better (such as the visa fee history and student enrolment trends), and easily
+            save or share the guide via the permanent GitHub Pages URL or the built-in print
+            function.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CLAUDE REVIEW ============================ -->
+<section id="claude-review" class="review">
+  <div class="wrap">
+    <div class="review-head">
+      <div class="review-avatar claude-av2">C</div>
+      <div>
+        <h2>Claude review</h2>
+        <p class="review-sub">Fact-Check: "Student Visa (Subclass 500) — Western Australia Guide"</p>
+      </div>
+    </div>
+
+    <div class="scores">
+      <span class="score ok"><svg class="ic"><use href="#i-check"/></svg>19 correct</span>
+      <span class="score err"><svg class="ic"><use href="#i-x"/></svg>5 errors</span>
+      <span class="score warn"><svg class="ic"><use href="#i-warn"/></svg>2 misleading</span>
+      <span class="score unk"><svg class="ic"><use href="#i-help"/></svg>6 unverified</span>
+    </div>
+    <p class="legend-note">Legend: Correct · Error · Misleading / needs context · Can't independently verify</p>
+
+    <h3>Headline stats</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Claim</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="claim">Visa fee $2,000 (from Jul 2025)</td>
+              <td><span class="vd err"><svg class="ic"><use href="#i-x"/></svg>Error</span></td>
+              <td class="note">Now $2,500 as of 1 Jul 2026 <sup><a href="#c-src-1">1</a></sup>. The page's own fee-history chart shows this — three other spots on the page still say $2,000.</td></tr>
+          <tr><td class="claim">Work limit: 48 hrs/fortnight</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Current and unchanged.</td></tr>
+          <tr><td class="claim">Maximum stay: 5 years</td>
+              <td><span class="vd err"><svg class="ic"><use href="#i-x"/></svg>Error</span></td>
+              <td class="note">Official guidance caps it at 6 years, not 5 <sup><a href="#c-src-2">2</a></sup>.</td></tr>
+          <tr><td class="claim">622K+ international students in Australia (2026)</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Exact match: 622,043, Jan–Feb 2026 <sup><a href="#c-src-3">3</a></sup>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Eligibility</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Claim</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="claim">Genuine Student requirement replaced GTE, 23 Mar 2024</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct.</td></tr>
+          <tr><td class="claim">Financial capacity: AUD $29,710/year</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct, current figure.</td></tr>
+          <tr><td class="claim">IELTS 6.0 standard / 5.5 pathway / 5.0 ELICOS / 6.5 for post-study visa</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Matches current thresholds.</td></tr>
+          <tr><td class="claim">Avg. processing 41–61 days</td>
+              <td><span class="vd unk"><svg class="ic"><use href="#i-help"/></svg>Unverified</span></td>
+              <td class="note">Processing times genuinely fluctuate; even secondary sources disagree by weeks (50% mark ranges ~21–35 days elsewhere, 90% mark 56 days to several months). Plausible, but not pinned to one snapshot.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Work rights &amp; conditions</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Claim</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="claim">48 hrs/fortnight while studying, unlimited on breaks</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct.</td></tr>
+          <tr><td class="claim">Unlimited for Masters by Research / PhD</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct.</td></tr>
+          <tr><td class="claim">Dependants also capped at 48 hrs/fortnight, condition 8104</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct condition number.</td></tr>
+          <tr><td class="claim">Proposed rise to 60 hrs/fortnight from 1 Jul 2026</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Still accurately described as an unlegislated proposal, not current law.</td></tr>
+          <tr><td class="claim"><em>(not mentioned anywhere)</em></td>
+              <td><span class="vd warn"><svg class="ic"><use href="#i-warn"/></svg>Misleading</span></td>
+              <td class="note">Real gap: work that's a mandatory, CRICOS-registered part of a course — a placement, internship, or clinical practicum — doesn't count toward the 48-hour cap at all <sup><a href="#c-src-4">4</a></sup>. Missing from a section specifically about work rights.</td></tr>
+          <tr><td class="claim">Notify address within 7 days of arrival</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct, standard condition.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Costs</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Claim</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="claim">Main applicant visa charge: $2,000</td>
+              <td><span class="vd err"><svg class="ic"><use href="#i-x"/></svg>Error</span></td>
+              <td class="note">Same issue as above — now $2,500.</td></tr>
+          <tr><td class="claim">Additional applicant, 18+: $1,225</td>
+              <td><span class="vd err"><svg class="ic"><use href="#i-x"/></svg>Error</span></td>
+              <td class="note">Stale. Post-1-July-2026 rate is closer to $1,530 <sup><a href="#c-src-5">5</a></sup>.</td></tr>
+          <tr><td class="claim">Additional applicant, under 18: $500</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Unchanged across the fee increase — still correct.</td></tr>
+          <tr><td class="claim">OSHC ~$600–$800/year</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Within the normal quoted range.</td></tr>
+          <tr><td class="claim">Perth rent (~$225/wk), total living cost (~$500/wk), tuition ranges</td>
+              <td><span class="vd unk"><svg class="ic"><use href="#i-help"/></svg>Unverified</span></td>
+              <td class="note">Plausible ballparks; no single authoritative figure to pin them to.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Fee history (chart)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Year</th><th>Figure shown</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="claim">Pre-2022 / 2022</td><td>$620 / $650</td>
+              <td><span class="vd unk"><svg class="ic"><use href="#i-help"/></svg>Unverified</span></td>
+              <td class="note">Plausible, unconfirmed.</td></tr>
+          <tr><td class="claim">2023</td><td>$710</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct.</td></tr>
+          <tr><td class="claim">Jul 2024</td><td>$1,600 ("125%+" jump from $710)</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct, math checks out.</td></tr>
+          <tr><td class="claim">Jul 2025</td><td>$2,000</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct.</td></tr>
+          <tr><td class="claim">Jul 2026</td><td>$2,500</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Correct — and this is what contradicts the $2,000 used elsewhere on the page.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>WA institutions &amp; statistics</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Claim</th><th>Verdict</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="claim">Curtin trend chart (2020–2024) &amp; top-nationalities chart</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Exact match to the university's own published data.</td></tr>
+          <tr><td class="claim">CRICOS codes for the four universities listed</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">All four confirmed correct.</td></tr>
+          <tr><td class="claim">One university's "~18,066 international students" in a WA-specific table</td>
+              <td><span class="vd err"><svg class="ic"><use href="#i-x"/></svg>Error</span></td>
+              <td class="note">That figure is the institution's <em>total</em> international enrolment, including its overseas campuses. The actual WA/onshore figure is 9,967 <sup><a href="#c-src-6">6</a></sup> — real number, wrong row, wrong context.</td></tr>
+          <tr><td class="claim">Other institutions' student counts (~8,500 / ~6,000 / ~7,000)</td>
+              <td><span class="vd unk"><svg class="ic"><use href="#i-help"/></svg>Unverified</span></td>
+              <td class="note">Right ballpark, not pinned to an exact source.</td></tr>
+          <tr><td class="claim">WA university enrolment growth "+70% over 6 years"</td>
+              <td><span class="vd ok"><svg class="ic"><use href="#i-check"/></svg>Correct</span></td>
+              <td class="note">Matches reporting on this figure.</td></tr>
+          <tr><td class="claim">"825,131 students commenced/continued in 2024"</td>
+              <td><span class="vd unk"><svg class="ic"><use href="#i-help"/></svg>Unverified</span></td>
+              <td class="note">Couldn't independently confirm this figure.</td></tr>
+          <tr><td class="claim">National enrolment cap: 270,000 → 295,000, described as "blocked in the Senate, will not proceed"</td>
+              <td><span class="vd warn"><svg class="ic"><use href="#i-warn"/></svg>Misleading</span></td>
+              <td class="note">Numbers are right, outcome is wrong. The <em>legislated</em> version was blocked in 2024 — the government then applied an equivalent cap administratively, and 270k→295k has been running through 2025–2026, not shelved <sup><a href="#c-src-7">7</a></sup>.</td></tr>
+          <tr><td class="claim">Misc. lifestyle stats (sunshine days %, transport discount %, "5+ world-ranked" universities)</td>
+              <td><span class="vd unk"><svg class="ic"><use href="#i-help"/></svg>Unverified</span></td>
+              <td class="note">Plausible, not individually verified.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Other</h3>
+    <div class="callout warn">
+      <div class="co-label">Observation</div>
+      <p>Footer says "last updated" mid-2025, but several stats on the page are dated 2026 — it was
+      edited after that point without the footer being updated.</p>
+    </div>
+
+    <h3>Sources</h3>
+    <ol class="sources">
+      <li id="c-src-1"><a href="https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500" target="_blank" rel="noopener">Study Australia — Student visa (subclass 500) fee page</a>
+        <span class="src-url">studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500</span></li>
+      <li id="c-src-2"><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/length-of-stay" target="_blank" rel="noopener">Dept. of Home Affairs — Student visa length of stay</a>
+        <span class="src-url">immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/length-of-stay</span></li>
+      <li id="c-src-3"><a href="https://www.education.gov.au/international-education-data-and-research/international-student-monthly-summary-and-data-tables" target="_blank" rel="noopener">Dept. of Education — International student monthly summary and data tables</a>
+        <span class="src-url">education.gov.au/international-education-data-and-research/international-student-monthly-summary-and-data-tables</span></li>
+      <li id="c-src-4"><a href="https://www.aeccglobal.com/advice/working-hours-for-students-in-australia" target="_blank" rel="noopener">AECC Global — Working hours for students in Australia</a>
+        <span class="src-url">aeccglobal.com/advice/working-hours-for-students-in-australia</span></li>
+      <li id="c-src-5"><a href="https://betterlifemigration.com.au/australian-visa-fees-2026-2027/" target="_blank" rel="noopener">Better Life Migration — Australian visa fees 2026–27</a>
+        <span class="src-url">betterlifemigration.com.au/australian-visa-fees-2026-2027</span></li>
+      <li id="c-src-6"><a href="https://www.curtin.edu.au/about/history-facts/facts-figures/student-statistics-headcount/" target="_blank" rel="noopener">University student statistics by headcount (BI datamart, as cited on the page)</a>
+        <span class="src-url">curtin.edu.au/about/history-facts/facts-figures/student-statistics-headcount</span></li>
+      <li id="c-src-7"><a href="https://theconversation.com/australias-student-caps-will-ease-up-in-2026-but-times-will-still-be-tough-for-international-education-262521" target="_blank" rel="noopener">The Conversation — Australia's student caps in 2026</a>
+        <span class="src-url">theconversation.com/australias-student-caps-will-ease-up-in-2026-…-262521</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ CODEX REVIEW ============================ -->
+<section id="codex-review" class="review">
+  <div class="wrap">
+    <div class="review-head">
+      <div class="review-avatar codex-av2">&gt;_</div>
+      <div>
+        <h2>Codex review</h2>
+        <p class="review-sub">Anonymous Fact-check Report</p>
+      </div>
+    </div>
+
+    <div class="meta">
+      <span class="meta-chip">Date checked: <b>5 July 2026</b></span>
+      <span class="meta-chip">Scope: local HTML guide, Student visa (subclass 500) &amp; WA</span>
+      <span class="meta-chip">Identifiers omitted</span>
+    </div>
+
+    <div class="callout note">
+      <div class="co-label">Summary</div>
+      <p>The guide is broadly aligned with many general Student visa concepts, but several headline
+      numbers are stale, incomplete, or not publicly provable. The main problems are the visa fee,
+      maximum stay, processing-time figures, current 2026 student counts, dependant work-right
+      wording, English-test details, and a few WA/statistics claims.</p>
+    </div>
+
+    <h3>Findings</h3>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">1</span><h4>Visa fee is outdated</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>Main applicant fee is AUD 2,000 from July 2025; additional applicant 18+ is AUD 1,225; under 18 is AUD 500.</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>Home Affairs current pricing table, updated 1 July 2026, lists Student visa subclass 500 "All other students" and "Postgraduate research" at AUD 2,500 base, AUD 1,530 for additional applicants 18+, AUD 500 for under 18, and AUD 700 STAC. ELICOS and Non-Award are AUD 2,050 base, AUD 1,255 for 18+, and AUD 410 for under 18.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing" target="_blank" rel="noopener">Home Affairs current visa pricing table</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">2</span><h4>Maximum stay is outdated</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>"5 Years" and "up to a maximum of five years."</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>Home Affairs now states Student visa stay is up to 6 years and in line with enrolment. Primary school children starting years 1–4 generally have a 3-year maximum.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener">Home Affairs Student visa subclass 500</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">3</span><h4>The proposed 60-hour work limit is unsupported / currently not in force</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>A proposal to increase the work limit from 48 to 60 hours per fortnight from 1 July 2026 is under consideration.</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>The current Home Affairs Student visa page, updated 1 July 2026, still states 48 hours per fortnight while the course or training is in session. No official 60-hour change was found.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener">Home Affairs Student visa subclass 500</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">4</span><h4>Dependant work-right wording is incomplete</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>Dependants also have a 48-hour-per-fortnight limit.</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>That is too broad. Home Affairs states students studying a masters by research or doctoral degree, and their families, have no work limit.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener">Home Affairs Student visa subclass 500</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">5</span><h4>Processing-time numbers should not be presented as fixed official averages</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>50% processed in about 41 days, 90% in about 90 days, and average reported around 61 days.</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>Home Affairs says its processing-time tool is only a guide based on recently decided applications and does not guarantee decisions within that timeframe. The Student visa page points readers to the live tool rather than a universal average.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-processing-times/global-visa-processing-times" target="_blank" rel="noopener">Home Affairs global visa processing times</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">6</span><h4>2026 national student count is stale if used as a current headline</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>622,043 international students in Australia in Jan–Feb 2026 / "622K+ in 2026."</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>The latest Department of Education monthly summary available on 5 July 2026 is YTD May 2026: 680,582 international students, 752,784 enrolments, and 216,884 commencements. The Jan–Feb figure may be a period-specific number, but it is no longer the current 2026 headline.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://www.education.gov.au/international-education-data-and-research/international-student-monthly-summary-and-data-tables" target="_blank" rel="noopener">Department of Education monthly summary and data tables</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">7</span><h4>English-test details are incomplete / outdated</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>IELTS 6.0 standard, 5.5 or 5.0 with eligible ELICOS/pathway study, and lists IELTS, PTE, TOEFL iBT, Cambridge C1 Advanced, and OET.</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>The IELTS bands remain broadly consistent, but Home Affairs now separates accepted scores for tests taken on or before 6 August 2025 and tests taken on or after 7 August 2025. For example, after 7 August 2025 PTE Academic is 47/39/31 for the three Student visa tiers, TOEFL iBT is 67/51/37, OET uses numeric scores, and C1 Advanced is not available for the lower ELICOS/pathway score tiers. The "Temporary Graduate 6.5" row is not a Student visa subclass 500 requirement and should be removed from this guide.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener">Home Affairs Student visa subclass 500</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">8</span><h4>"70% clear sky days" for Perth is not supported by the cited official climate source</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>Perth has 70% clear sky days per year.</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>The Bureau of Meteorology Perth Metro climate table does not support that exact claim. It lists rainfall and rain-day statistics, including 80.1 mean days of rain ≥ 1 mm per year, but rainfall days are not the same as clear-sky days. The page needs a direct source for "70%" or the claim should be removed/reworded.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://www.bom.gov.au/climate/averages/tables/cw_009225.shtml" target="_blank" rel="noopener">Bureau of Meteorology Perth Metro climate statistics</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">9</span><h4>WA institution / student-count statistics need public proof</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>Exact institutional and nationality counts, including Curtin onshore international students for 2020–2024, Curtin 2024 nationality counts, and institution totals such as Curtin 18,066, UWA 8,500, Murdoch 6,000, and ECU 7,000.</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>Some figures are attributed to an internal datamart or are listed without a directly public source. They should not be presented as public verified facts unless the source is attached or replaced with public annual-report / Department of Education data.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://www.education.gov.au/international-education-data-and-research/international-student-monthly-summary-and-data-tables" target="_blank" rel="noopener">Department of Education international student data</a> (alternative source)</dd></div>
+      </dl>
+    </article>
+
+    <article class="finding">
+      <div class="f-head"><span class="f-num">10</span><h4>WA university growth and public-transport discount claims need clearer sourcing</h4></div>
+      <dl class="f-body">
+        <div class="f-row says"><dt>Page says</dt><dd>WA university enrolment grew by 70% over six years and students receive a 40% public transport discount.</dd></div>
+        <div class="f-row"><dt>Check</dt><dd>The 70% growth claim was not verified from a public official source in this review. Transperth confirms tertiary students can receive concession fares through a Tertiary SmartRider, and its 2026 fare table shows specific concession fares, but not a simple universal 40% discount.</dd></div>
+        <div class="f-row"><dt>Proof</dt><dd><a href="https://www.transperth.wa.gov.au/smartrider/types-of-smartrider/tertiary-smartrider" target="_blank" rel="noopener">Transperth Tertiary SmartRider</a> · <a href="https://www.transperth.wa.gov.au/tickets-fares/fares" target="_blank" rel="noopener">Transperth fares</a></dd></div>
+      </dl>
+    </article>
+
+    <h3>Checked with no material issue found</h3>
+    <div class="callout good">
+      <div class="co-label">Broadly consistent with official guidance as of 5 July 2026</div>
+      <ul class="checks">
+        <li>CRICOS/CoE requirement</li>
+        <li>Online application via ImmiAccount</li>
+        <li>OSHC requirement</li>
+        <li>Genuine Student replacing GTE in 2024</li>
+        <li>150-word Genuine Student answer limit</li>
+        <li>Financial capacity amount of AUD 29,710 for the student</li>
+        <li>Course-package gaps under two calendar months unless spanning standard academic years</li>
+        <li>48-hour-per-fortnight primary work limit while study is in session</li>
+        <li>Unlimited work during scheduled breaks</li>
+        <li>Address notification within 7 days</li>
+      </ul>
+    </div>
+
+    <h3>Recommended fix</h3>
+    <div class="callout fix">
+      <div class="co-label">Recommendation</div>
+      <ul>
+        <li>Update the guide to say it was fact-checked on 5 July 2026.</li>
+        <li>Replace all 2025 visa-fee and 5-year-stay references.</li>
+        <li>Remove the unsupported 60-hour proposal unless an official announcement is added.</li>
+        <li>Replace static processing times with the Home Affairs live tool.</li>
+        <li>Add public sources for all WA institution/statistics claims.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Static archive · chat log reproduced from a Manus AI session · fact-check reviews by Claude and Codex ·
+  5 July 2026 · <a href="#chat">back to top ↑</a>
+</footer>
+
+<script>
+  const navLinks = Array.from(document.querySelectorAll('.topnav a'));
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  function spy(){
+    let current = sections[0];
+    for (const s of sections){
+      if (s.getBoundingClientRect().top < 150) current = s;
+    }
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+  }
+  addEventListener('scroll', spy, {passive:true});
+  spy();
+</script>
+
+</body>
+</html>
